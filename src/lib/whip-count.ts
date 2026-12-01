@@ -9,11 +9,19 @@
 //
 // This file imports nothing from React or Next, so the browser can use it too.
 
-export const UPDATED = "Nov. 23, 2026";
+export const UPDATED = "Dec. 1, 2026";
 export const VOTE_DATE_LABEL = "Dec. 1";
-/** End of vote day, Central time (midnight Dec. 2 CT). */
-export const EXPIRES_AT = Date.parse("2026-12-02T06:00:00Z");
+/** The vote has been held (Dec. 1, 10 a.m. CT), so the tracker switches to results now. */
+export const EXPIRES_AT = Date.parse("2026-12-01T16:00:00Z");
 export const NEEDED = 28;
+
+/** Final result of the secret ballot. Set to null while the race is open. */
+export const RESULT: { winner: string; schumer: number; vanHollen: number; note: string } | null = {
+  winner: "Chuck Schumer",
+  schumer: 38,
+  vanHollen: 12,
+  note: "Senate Democrats reelected Schumer on Dec. 1, the caucus's first contested leader vote since 1994. The 38–12 tally comes from a source who spoke to MS NOW; the ballot is secret and the caucus hasn't released an official count.",
+};
 
 export const WHIP_TITLE = "Schumer vs. Van Hollen: The Whip Count";
 export const WHIP_DEK =
@@ -129,6 +137,9 @@ export const SOURCES = [
   { label: "NBC News — Van Hollen says \u2018momentum is in our direction\u2019 (Nov. 22)", href: "https://www.nbcnews.com/politics/congress/van-hollen-momentum-senate-majority-leader-schumer-election-rcna610669" },
   { label: "The Hill — Flanagan says Van Hollen leads \u2018like an organizer\u2019 (Nov. 22)", href: "https://thehill.com/homenews/senate/6235792-peggy-flanagan-van-hollen" },
   { label: "Common Dreams — Welch now undecided (Nov. 17)", href: "https://www.commondreams.org/news/welch-schumer-van-hollen" },
+  { label: "MS NOW — Senate Democrats vote 38-12 for Schumer (Dec. 1)", href: "https://www.ms.now/liveblog/faa-hearing-congress-huang-interview-live-updates" },
+  { label: "AP via NBC New York — Schumer reelected as Democratic leader, defeating Van Hollen (Dec. 1)", href: "https://www.nbcnewyork.com/news/politics/schumer-van-hollen-senate-democrats-vote-majority-leader/6577743/" },
+  { label: "ABC News — Chuck Schumer elected Senate majority leader (Dec. 1)", href: "https://abcnews.com/Politics/senate-majority-leader-election-schumer-van-hollen-test/story?id=138536604" },
   { label: "U.S. Senate — Senator contact information", href: "https://www.senate.gov/senators/senators-contact.htm" },
 ];
 

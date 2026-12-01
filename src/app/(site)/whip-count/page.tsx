@@ -6,6 +6,7 @@ import styles from "@/components/WhipCount.module.css";
 import { WhipTracker } from "@/components/WhipTracker";
 import {
   NEEDED,
+  RESULT,
   SOURCES,
   tally,
   UPDATED,
@@ -36,7 +37,9 @@ export default function WhipCountPage() {
       <UntilVote
         after={
           <p className={styles.done}>
-            Senate Democrats voted {VOTE_DATE_LABEL}. This was the last public count before the secret ballot.
+            {RESULT
+              ? <>Result: {RESULT.winner} wins, {RESULT.schumer}–{RESULT.vanHollen}. {RESULT.note} The count below was the last public whip count before the vote.</>
+              : <>Senate Democrats voted {VOTE_DATE_LABEL}. This was the last public count before the secret ballot.</>}
           </p>
         }
       >
@@ -48,13 +51,23 @@ export default function WhipCountPage() {
       <WhipScore />
 
       <div className={styles.callouts}>
-        <div className={styles.callout}>
-          <b>The math</b>
-          <p>
-            Schumer is {NEEDED - t.S} short of a majority. Van Hollen is {NEEDED - t.V} short, and only {t.endorse} have endorsed him by name.{" "}
-            {t.U + t.N} members haven&rsquo;t picked a side publicly.
-          </p>
-        </div>
+        {RESULT ? (
+          <div className={styles.callout}>
+            <b>The result</b>
+            <p>
+              {RESULT.winner} won {RESULT.schumer}–{RESULT.vanHollen}, well past the {NEEDED} needed. Going in, {t.S} had backed Schumer publicly and {t.V} were in
+              Van Hollen&rsquo;s camp, so most of the {t.U + t.N} who stayed quiet broke for Schumer.
+            </p>
+          </div>
+        ) : (
+          <div className={styles.callout}>
+            <b>The math</b>
+            <p>
+              Schumer is {NEEDED - t.S} short of a majority. Van Hollen is {NEEDED - t.V} short, and only {t.endorse} have endorsed him by name.{" "}
+              {t.U + t.N} members haven&rsquo;t picked a side publicly.
+            </p>
+          </div>
+        )}
         <div className={styles.callout}>
           <b>The wildcard</b>
           <p>Van Hollen says about 15 colleagues back him, though most haven&rsquo;t said so publicly. It&rsquo;s a secret ballot, so public pledges can&rsquo;t be checked against actual votes.</p>
