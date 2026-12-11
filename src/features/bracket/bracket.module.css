@@ -1,0 +1,240 @@
+/* Unlisted bracket generator (/bracket). Tokens come from globals.css. */
+
+.root { font-family: var(--font-ui); }
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(32px, 5.4vw, 56px);
+  line-height: 1.02;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  margin: 6px 0 14px;
+  overflow-wrap: anywhere;
+}
+
+.dek {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.5;
+  color: rgba(var(--fg), .75);
+  margin: 0 0 26px;
+  max-width: 720px;
+}
+
+/* Setup ---------------------------------------------------------------- */
+
+.setup {
+  display: grid;
+  gap: 16px;
+  max-width: 720px;
+  padding: 20px;
+  border: 1px solid rgba(var(--fg), .18);
+  border-radius: 3px;
+  margin-bottom: 34px;
+}
+
+.field { display: grid; gap: 8px; }
+.fieldHead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+
+.input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid rgba(var(--fg), .25);
+  border-radius: 3px;
+  background: transparent;
+  color: rgb(var(--fg));
+  font-family: var(--font-ui);
+  font-size: 15px;
+}
+.input::placeholder { color: rgba(var(--fg), .3); }
+.input:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 1px var(--green); }
+
+.textarea {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  resize: vertical;
+  min-height: 160px;
+}
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid rgba(var(--fg), .2);
+  border-radius: 999px;
+}
+.seg, .segOn {
+  border: none;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  background: transparent;
+  color: rgba(var(--fg), .6);
+}
+.seg:hover { color: rgb(var(--fg)); }
+.segOn { background: rgb(var(--fg)); color: rgb(var(--bg)); }
+
+.primary, .ghost {
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: .02em;
+  cursor: pointer;
+  padding: 10px 22px;
+}
+.primary { border: none; background: var(--green); color: var(--paper); }
+.primary:hover:not(:disabled) { background: #42806a; }
+.ghost { border: 1px solid rgba(var(--fg), .25); background: transparent; color: rgb(var(--fg)); padding: 9px 16px; }
+.ghost:hover:not(:disabled) { border-color: rgb(var(--fg)); }
+.primary:disabled, .ghost:disabled { opacity: .4; cursor: default; }
+.primary:focus-visible, .ghost:focus-visible, .seg:focus-visible, .segOn:focus-visible, .slot:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.warn { color: var(--gold); }
+.warnText { margin: 0; font-family: var(--font-mono); font-size: 12px; color: var(--gold); }
+
+/* Bracket -------------------------------------------------------------- */
+
+.barRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(var(--fg), .14);
+  margin-bottom: 18px;
+}
+
+.stamp { font-family: var(--font-mono); font-size: 11px; color: rgba(var(--fg), .45); }
+
+.bracket { gap: 28px; padding-bottom: 12px; align-items: stretch; }
+
+.round {
+  flex: 0 0 210px;
+  display: flex;
+  flex-direction: column;
+}
+
+.roundName {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.matches {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 14px;
+}
+
+.match {
+  position: relative;
+  border: 1px solid rgba(var(--fg), .3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+/* Connector stub toward the next round */
+.match::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -15px;
+  width: 14px;
+  border-top: 1px solid rgba(var(--fg), .3);
+}
+.round:nth-last-child(2) .match::after { width: 28px; right: -29px; }
+.byeMatch { opacity: .55; }
+
+.slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: none;
+  background: transparent;
+  color: rgb(var(--fg));
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.slot + .slot { border-top: 1px solid rgba(var(--fg), .14); }
+.slot:hover:not(:disabled):not(.won) { background: color-mix(in srgb, var(--green) 18%, transparent); }
+.slot:disabled { cursor: default; }
+
+.won { background: var(--green); color: var(--paper); }
+.won .seed { color: rgba(245, 245, 245, .75); }
+.lost { color: rgba(var(--fg), .35); text-decoration: line-through; text-decoration-thickness: 1px; }
+
+.seed {
+  flex: 0 0 auto;
+  min-width: 18px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(var(--fg), .45);
+}
+.name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.empty { font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: rgba(var(--fg), .35); text-transform: uppercase; letter-spacing: .08em; }
+
+.champ {
+  display: grid;
+  gap: 6px;
+  padding: 16px 14px;
+  border: 1px dashed rgba(var(--fg), .3);
+  border-radius: 3px;
+  min-height: 38px;
+}
+.champOn {
+  border: 1px solid var(--ink);
+  background: var(--gold);
+  color: var(--ink);
+  animation: fadeIn .35s ease both;
+}
+.champLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.champName {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 22px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .setup { padding: 14px; }
+  .round { flex-basis: 180px; }
+}
+
+@media print {
+  .setup, .actions { display: none; }
+  .bracket { overflow: visible; flex-wrap: nowrap; }
+}
